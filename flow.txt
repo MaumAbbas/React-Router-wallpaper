@@ -1,0 +1,76 @@
+this is the slice  and it is slice of counter
+import { createSlice } from "@reduxjs/toolkit";
+
+
+export const counterSlice = createSlice({
+    name: "counter",
+    initialState: {
+        value: 0
+    },
+    reducers: {  //those functions in which we will work and these are related to the updatation of the state of counter that changes the state of the counter
+        increment: (state) => {
+            state.value += 1
+        },
+        decrement: (state) => {
+            state.value -= 1
+        },
+        incrementByAmount: (state, action) => {
+            state.value += action.payload
+        }
+
+
+    }
+})
+// Action creators are generated for each case reducer function
+export const { increment, decrement, incrementByAmount } = counterSlice.actions //these actions are going to be used in the components
+
+//we can import this in the store using asny name bc it is default
+export default counterSlice.reducer
+
+
+this is store where we will store all the reduccers
+import { configureStore } from '@reduxjs/toolkit'
+import counterReducer from '../features/counterslice.js'
+
+export const store =configureStore({
+    reducer : {
+        counter : counterReducer //This connects the slice state to the store
+    },
+})
+
+this is app.jsx
+import React from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import { decrement, increment } from './redux/features/counterslice'
+
+
+export default function Counter() {
+  const count = useSelector((state) => state.counter.value)
+  const dispatch = useDispatch()
+
+  return (
+    <div className="counter-container">
+      <div className="counter-box">
+        
+        <button
+          className="counter-btn increment"
+          aria-label="Increment value"
+          onClick={() => dispatch(increment())}
+        >
+          Increment
+        </button>
+
+        <span className="counter-value">{count}</span>
+
+        <button
+          className="counter-btn decrement"
+          aria-label="Decrement value"
+          onClick={() => dispatch(decrement())}
+        >
+          Decrement
+        </button>
+
+      </div>
+    </div>
+  )
+}

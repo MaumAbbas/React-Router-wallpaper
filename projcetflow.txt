@@ -1,0 +1,13 @@
+Firs we will setup for the api calls for unsplash  tenor and we will use axios for this 
+we will generate a api key from unsplash and the use in this project
+make redux folder then store filt then features folder
+
+
+----------------------------------Axios--------------------------------------------
+1.First import the axios from axios (import axios from 'axios') like this 
+2.Now import the api keys ( const UNSPLASH_KEY=import.meta.env.VITE_UNSPLASH_KEY)
+
+
+3. Now we will fetch data from api using the axios so for this we have to first creat a function in media api which we can export .
+
+4.We make this function async bc it return promise 
