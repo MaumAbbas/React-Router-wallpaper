@@ -11,3 +11,11 @@ make redux folder then store filt then features folder
 3. Now we will fetch data from api using the axios so for this we have to first creat a function in media api which we can export .
 
 4.We make this function async bc it return promise 
+
+5.Now we will create the store 
+
+6.Now we will create the search slice .Here we need to put all the usestates or variable related to search to put inside the same searh slice so it will make a good archetcture 
+
+7.After this we will make the reducres and the function to update these states
+
+8.Export these reducres function and te search slice reducres
