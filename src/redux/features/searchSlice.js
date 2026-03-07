@@ -17,7 +17,7 @@ const searchSlice = createSlice({
         setQuery(state, action) {
             state.query = action.payload
         },
-        setActiveTabs(state, action) {
+        setActiveTab(state, action) {
             state.activeTab = action.payload
         },
         setResults(state, action) {
@@ -40,7 +40,7 @@ const searchSlice = createSlice({
 });
 export const {
     setQuery,
-    setActiveTabs,
+    setActiveTab,
     setError,
     setLoading,
     setResults,

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import {setActiveTabs}   from '../redux/features/searchSlice'
+import {setActiveTab}   from '../redux/features/searchSlice'
 import { useDispatch, useSelector } from 'react-redux'
 
 function Tabs() {
@@ -18,7 +18,7 @@ function Tabs() {
                     <button key={idx}
                      className={`${activeTab === elem ? "bg-green-300" : "bg-amber-400"} ' bg-amber-600 px-5 py-2 rounded uppercase transition cursor-pointer active:scale-95 transition'`}
                     onClick={()=>{
-                        dispatch(setActiveTabs(elem))
+                        dispatch(setActiveTab(elem))
                     }}
                     >
                         {elem}

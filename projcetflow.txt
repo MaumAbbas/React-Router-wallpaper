@@ -19,3 +19,5 @@ make redux folder then store filt then features folder
 7.After this we will make the reducres and the function to update these states
 
 8.Export these reducres function and te search slice reducres
+
+9

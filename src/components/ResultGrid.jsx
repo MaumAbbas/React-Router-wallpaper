@@ -12,70 +12,70 @@ function ResultGrid() {
             dispatch(clearResults())
             return
         }
-
         const getData = async () => {
             try {
                 dispatch(setLoading())
                 let data = []
+                if (activeTab == "photos") {
+                    const res = await fetchPhotos(query)
 
-                if (activeTab === 'photos') {
-                    const response = await fetchPhotos(query)
-                    data = response.results || []
-                } else if (activeTab === 'vedios') {
-                    const response = await fetchVedios(query)
-                    data = response.videos || []
-                } else if (activeTab === 'gifs') {
-                    const response = await fetchGifs(query)
-                    data = response.data || []
+                    data = res.results.map((item, idx) => ({
+                        id: item.id,
+                        src: item.urls.full,
+                        title: item.alt_description,
+                        type: 'photo',
+                        thumbnail: item.urls.small,
+                        url: item.links.html
+
+                    }
+
+                    ))
+                    console.log(data)
                 }
+                if (activeTab == "vedios") {
+                    const res = await fetchVedios(query)
+                    data = res.videos.map((item) => ({
+                        id: item.id,
+                        type: 'video',
+                        title: item.user.name || 'video',
+                        thumbnail: item.image,
+                        src: item.video_files[0].link,
+                        url: item.url
+                    }))
+                    console.log(data)
 
+
+                }
+                if (activeTab == "gifs") {
+                    const res = await fetchGifs(query)
+                    data = res.data.map((item)=>({
+                        id: item.id,
+                        title: item.title || "GIF",
+                        type: item.type,
+                        thumbnail: item.images.fixed_width_small.url,
+                        src: item.images.original.url,
+                        url: item.url
+                    }))
+                    console.log(data)
+                }
+                //this will also set the loading false
                 dispatch(setResults(data))
-            } catch (err) {
-                dispatch(setError(err.message || 'Failed to fetch results'))
+
+            } catch (error) {
+                dispatch(setError(error.message))
             }
         }
+
+
 
         getData()
     }, [query, activeTab, dispatch])
 
-    if (loading) return <div className="p-6">Loading...</div>
+     if (loading) return <div className="p-6">Loading...</div>
     if (error) return <div className="p-6 text-red-600">{error}</div>
 
     return (
-        <div className="p-6 grid grid-cols-2 md:grid-cols-4 gap-4">
-            {results.map((item) => {
-                if (activeTab === 'photos') {
-                    return (
-                        <img
-                            key={item.id}
-                            src={item.urls?.small}
-                            alt={item.alt_description || 'photo'}
-                            className="w-full h-48 object-cover rounded"
-                        />
-                    )
-                }
-
-                if (activeTab === 'vedios') {
-                    return (
-                        <video
-                            key={item.id}
-                            controls
-                            src={item.video_files?.[0]?.link}
-                            className="w-full h-48 object-cover rounded"
-                        />
-                    )
-                }
-
-                return (
-                    <img
-                        key={item.id}
-                        src={item.images?.fixed_height?.url}
-                        alt={item.title || 'gif'}
-                        className="w-full h-48 object-cover rounded"
-                    />
-                )
-            })}
-        </div>
+        <div></div>
     )
 }
 
